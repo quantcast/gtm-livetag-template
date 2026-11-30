@@ -1,6 +1,8 @@
 homepage: "https://www.quantcast.com"
 documentation: "https://help.quantcast.com"
 versions:
+  - sha: c3d09ef50ba7a380f6e8d69bb718ded065d55c5d
+    changeNotes: Add support for passing `currency` in conversion events
   - sha: 845a93c139874c623cea3a40a2cc3ffe55cc77c7
     changeNotes: Initial Release
 
