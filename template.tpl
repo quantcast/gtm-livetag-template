@@ -67,6 +67,13 @@ ___TEMPLATE_PARAMETERS___
   },
   {
     "type": "TEXT",
+    "name": "currency",
+    "displayName": "Currency (Optional)",
+    "simpleValueType": true,
+    "help": "ISO 4217 currency code of the revenue, e.g. USD"
+  },
+  {
+    "type": "TEXT",
     "name": "orderId",
     "displayName": "Order ID (Optional)",
     "simpleValueType": true
@@ -118,6 +125,7 @@ const labels = data.labels;
 
 // optional fields
 const revenue = data.revenue;
+const currency = data.currency;
 const orderId = data.orderId;
 const externalId = data.externalId;
 
@@ -130,6 +138,9 @@ const qEvent = {
 
 if (revenue) {
   qEvent.revenue = revenue;
+}
+if (currency) {
+  qEvent.currency = currency;
 }
 if (orderId) {
   qEvent.orderid = orderId;
@@ -292,6 +303,7 @@ scenarios:
     assertThat(pushed.event).isEqualTo("refresh");
     assertThat(pushed.source).isEqualTo("gtm-template");
     assertThat(pushed.revenue).isUndefined();
+    assertThat(pushed.currency).isUndefined();
     assertThat(pushed.orderid).isUndefined();
     assertThat(pushed.external_id).isUndefined();
 - name: All optional fields are appended when provided
@@ -303,11 +315,13 @@ scenarios:
       pcode: "p-1234",
       labels: "_fp.event.Purchase",
       revenue: "42.50",
+      currency: "EUR",
       orderId: "order-987",
       externalId: "user-abc"
     });
 
     assertThat(pushed.revenue).isEqualTo("42.50");
+    assertThat(pushed.currency).isEqualTo("EUR");
     assertThat(pushed.orderid).isEqualTo("order-987");
     assertThat(pushed.external_id).isEqualTo("user-abc");
 - name: Empty-string optional fields are omitted
@@ -319,11 +333,13 @@ scenarios:
       pcode: "p-1234",
       labels: "_fp.event.PageView",
       revenue: "",
+      currency: "",
       orderId: "",
       externalId: ""
     });
 
     assertThat(pushed.revenue).isUndefined();
+    assertThat(pushed.currency).isUndefined();
     assertThat(pushed.orderid).isUndefined();
     assertThat(pushed.external_id).isUndefined();
 - name: Extra parameters from the table are appended
